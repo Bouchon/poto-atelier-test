@@ -54,6 +54,10 @@ class SlugifyTests(unittest.TestCase):
         # Les lettres absentes de la table gardent le comportement NFKD.
         self.assertEqual(slugify("Å"), "a")
 
+    def test_non_latin_ignore(self):
+        # Les caractères hors ASCII sans décomposition deviennent des séparateurs.
+        self.assertEqual(slugify("日本語 test"), "test")
+
 
 if __name__ == "__main__":
     unittest.main()

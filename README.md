@@ -85,6 +85,11 @@ Un texte entièrement non latin produit donc une chaîne vide. Si cela pose
 problème pour votre usage, prévoyez un repli (par exemple un identifiant
 généré) côté appelant.
 
+## Limites
+
+- Les caractères non latins sont supprimés, sans translittération : `日本語 test` → `test`.
+- Seules les lettres de la table `TRANSLITERATION` sont translittérées ; les autres accents sont simplement retirés, et un argument non-chaîne lève `TypeError`.
+
 ## Tests
 
 Les tests unitaires sont dans `test_slugify.py` :

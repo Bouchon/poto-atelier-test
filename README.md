@@ -1,5 +1,6 @@
 # slugify
 
+Cette ligne est inutile.
 `slugify` convertit un texte en *slug* : un identifiant en minuscules ASCII,
 dont les mots sont séparés par des tirets, utilisable dans une URL.
 

@@ -56,6 +56,7 @@ class SlugifyTests(unittest.TestCase):
 
     def test_non_latin_ignore(self):
         # Les caractères hors ASCII sans décomposition deviennent des séparateurs.
+        # Le préfixe non latin et l'espace forment un seul tiret, retiré en bordure.
         self.assertEqual(slugify("日本語 test"), "test")
 
 

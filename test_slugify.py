@@ -29,6 +29,31 @@ class SlugifyTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             slugify(42)
 
+    def test_ligature_oe_translitteree(self):
+        self.assertEqual(slugify("Œuvre"), "oeuvre")
+        self.assertEqual(slugify("cœur"), "coeur")
+
+    def test_ligature_ae_translitteree(self):
+        self.assertEqual(slugify("Æsop"), "aesop")
+        self.assertEqual(slugify("encyclopædia"), "encyclopaedia")
+
+    def test_eszett_translitere(self):
+        self.assertEqual(slugify("ß"), "ss")
+        self.assertEqual(slugify("Straße"), "strasse")
+        self.assertEqual(slugify("ẞ"), "ss")
+
+    def test_o_barre_translitere(self):
+        self.assertEqual(slugify("Ø"), "o")
+        self.assertEqual(slugify("Søren øl"), "soren-ol")
+
+    def test_majuscules_equivalentes_translitterees(self):
+        self.assertEqual(slugify("ÆØÅ"), "aeoa")
+        self.assertEqual(slugify("ŒUVRE"), "oeuvre")
+
+    def test_accents_hors_table_inchanges(self):
+        # Les lettres absentes de la table gardent le comportement NFKD.
+        self.assertEqual(slugify("Å"), "a")
+
 
 if __name__ == "__main__":
     unittest.main()

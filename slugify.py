@@ -1,4 +1,24 @@
-"""Conversion d'un texte en slug (identifiant lisible pour une URL)."""
+"""Conversion d'un texte en slug (identifiant lisible pour une URL).
+
+Le module expose une seule fonction, ``slugify(texte)``, qui transforme une
+chaîne en slug : uniquement des lettres ASCII minuscules et des chiffres,
+séparés par des tirets.
+
+Translittération : certaines lettres n'ont pas de décomposition Unicode et
+sont remplacées avant la suppression des accents :
+
+- ``œ`` → ``oe`` (et ``Œ`` → ``oe``) ;
+- ``æ`` → ``ae`` (et ``Æ`` → ``ae``) ;
+- ``ß`` → ``ss`` (et ``ẞ`` → ``ss``) ;
+- ``ø`` → ``o`` (et ``Ø`` → ``o``).
+
+Les autres lettres accentuées perdent leurs accents (``é`` → ``e``). Les
+caractères qui ne sont ni des lettres ni des chiffres ASCII, une fois ces
+étapes faites, sont traités comme des séparateurs.
+
+Comportement : la fonction ne lève ``TypeError`` que si l'argument n'est pas
+une chaîne. Une chaîne sans lettre ni chiffre donne une chaîne vide.
+"""
 
 import re
 import unicodedata

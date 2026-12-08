@@ -106,3 +106,5 @@ python3 -m doctest -v slugify.py
 
 Lancez les tests sans `python3 -I` : ce flag retire le dossier courant de
 `sys.path` et empêche l'import de `slugify` et `test_slugify`.
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
